@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Modul Kematangan Emosional</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f0f8ff;
+            padding: 20px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            margin: auto;
+            box-shadow: 0 0 10px gray;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🎮 E-Modul Emosi</h2>
+    <p id="pertanyaan">Saat kamu dimarahi guru, apa yang kamu lakukan?</p>
+
+    <button onclick="jawab('A')">A. Membalas marah</button>
+    <button onclick="jawab('B')">B. Diam & merenung</button>
+    <button onclick="jawab('C')">C. Menenangkan diri lalu introspeksi</button>
+
+    <p id="hasil"></p>
+</div>
+
+<script>
+let skor = 0;
+let soal = 0;
+
+const pertanyaan = [
+    "Saat kamu dimarahi guru, apa yang kamu lakukan?",
+    "Teman kamu mengejekmu, kamu akan?",
+    "Kamu gagal ujian, apa reaksimu?"
+];
+
+const jawabanBenar = ["C", "B", "C"];
+
+function jawab(pilihan) {
+    if (pilihan === jawabanBenar[soal]) {
+        skor++;
+        document.getElementById("hasil").innerText = "👍 Jawaban matang secara emosional!";
+    } else {
+        document.getElementById("hasil").innerText = "😢 Kurang tepat, coba lebih bijak.";
+    }
+
+    soal++;
+
+    if (soal < pertanyaan.length) {
+        setTimeout(() => {
+            document.getElementById("pertanyaan").innerText = pertanyaan[soal];
+            document.getElementById("hasil").innerText = "";
+        }, 1500);
+    } else {
+        setTimeout(() => {
+            document.querySelector(".box").innerHTML =
+                "<h2>Skor kamu: " + skor + "/" + pertanyaan.length + "</h2>" +
+                "<p>" + evaluasi(skor) + "</p>";
+        }, 1500);
+    }
+}
+
+function evaluasi(skor) {
+    if (skor == 3) {
+        return "🎉 Kematangan emosional kamu sangat baik!";
+    } else if (skor == 2) {
+        return "🙂 Cukup baik, terus belajar mengontrol emosi.";
+    } else {
+        return "⚠️ Perlu meningkatkan kontrol emosi.";
+    }
+}
+</script>
+
+</body>
+</html>
